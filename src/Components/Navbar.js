@@ -7,8 +7,9 @@ function Navbar() {
 
        {/* Logo */}
       <div className="logo">
-        MSITM Degree College
-      </div>
+    <span>MSITM</span>
+    <small>Degree College</small>
+</div>
       {/* Menu */}
       <ul className="menu">
 

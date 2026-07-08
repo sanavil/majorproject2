@@ -1,15 +1,48 @@
 import "./Contactus.css";
+import axios from "axios";
+import { useState } from "react";
 
 function Contactus() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    alert("Message Sent Successfully");
+    try {
+      const res = await axios.post(
+        "http://localhost:5000/api/contact",
+        formData
+      );
+
+      alert(res.data.message);
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+
+    } catch (error) {
+      console.log(error);
+
+      alert("Failed to send message");
+    }
   };
 
   return (
-
     <div className="contact-section">
 
       <div className="contact-header">
@@ -42,17 +75,13 @@ function Contactus() {
           <div className="info-box">
             <h2>Phone</h2>
 
-            <p>
-              +91 9876543210
-            </p>
+            <p>+91 9876543210</p>
           </div>
 
           <div className="info-box">
             <h2>Email</h2>
 
-            <p>
-              msitmcollege@gmail.com
-            </p>
+            <p>msitmcollege@gmail.com</p>
           </div>
 
           <div className="info-box">
@@ -67,27 +96,52 @@ function Contactus() {
         </div>
 
         {/* RIGHT FORM */}
+
         <div className="contact-form">
 
           <form onSubmit={handleSubmit}>
 
             <div className="inputbox">
-              <input type="text" required />
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+              />
               <label>Full Name</label>
             </div>
 
             <div className="inputbox">
-              <input type="email" required />
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
               <label>Email Address</label>
             </div>
 
             <div className="inputbox">
-              <input type="text" required />
+              <input
+                type="text"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                required
+              />
               <label>Subject</label>
             </div>
 
             <div className="textarea-box">
-              <textarea rows="5" required></textarea>
+              <textarea
+                rows="5"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+              ></textarea>
               <label>Your Message</label>
             </div>
 
@@ -102,7 +156,6 @@ function Contactus() {
       </div>
 
     </div>
-
   );
 }
 

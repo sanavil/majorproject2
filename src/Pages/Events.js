@@ -28,55 +28,76 @@ function Events() {
     }
   };
 
-  return (
+ return (
 
     <div className="events-page">
 
-      <div className="events-overlay">
+        <div className="events-overlay">
 
-        <h1>College Events</h1>
+            <p>
+Stay updated with all college activities, workshops,
+seminars, sports and cultural programs.
+</p>
 
-        <p>
-          Explore upcoming events, workshops, cultural
-          programs and activities happening at MSITM Degree College.
-        </p>
+            <p>
+                Explore upcoming events, workshops, cultural
+                programs and activities happening at MSITM Degree College.
+            </p>
 
-        <div className="events-container">
+            <div className="events-container">
 
-          {events.map((event, index) => (
+                {
+                    events.length === 0 ?
 
-            <div className="event-card" key={index}>
+                    (
 
-             <img
-  src={`http://localhost:5000/uploads/${event.image}`}
-  alt="event"
-/>
+                        <h2 className="no-event">
 
-              <div className="event-content">
+                            No Events Available
 
-                <h2>{event.title}</h2>
+                        </h2>
 
-                <p>📅 {event.date}</p>
+                    )
 
-                <p>📍 {event.location}</p>
+                    :
 
-                <p>{event.description}</p>
+                    events.map((event) => (
 
-                <button>
-                  View Details
-                </button>
+                        <div
+                            className="event-card"
+                            key={event._id}
+                        >
 
-              </div>
+                            <img
+                                src={`http://localhost:5000/uploads/${event.image}`}
+                                alt={event.title}
+                            />
+
+                            <div className="event-content">
+
+                                <h2>{event.title}</h2>
+
+                                <p>📅 {event.date}</p>
+
+                                <p>📍 {event.location}</p>
+
+                                <p>{event.description}</p>
+
+                            </div>
+
+                        </div>
+
+                    ))
+
+                }
 
             </div>
-          ))}
 
         </div>
 
-      </div>
-
     </div>
-  );
+
+);
 }
 
 export default Events;

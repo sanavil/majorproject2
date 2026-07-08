@@ -16,6 +16,8 @@ import NoticeTable from "../Components/admin/NoticeTable";
 
 import GalleryForm from "../Components/admin/GalleryForm";
 import GalleryTable from "../Components/admin/GalleryTable";
+import ContactMessages from "../Components/admin/ContactMessages";
+
 
 function AdminDashboard() {
     const [activeMenu, setActiveMenu] = useState("Dashboard");
@@ -26,6 +28,7 @@ function AdminDashboard() {
     const [events, setEvents] = useState([]);
     const [notices, setNotices] = useState([]);
     const [gallery, setGallery] = useState([]);
+    const [contacts, setContacts] = useState([]);
 
     useEffect(() => {
         loadPendingStudents();
@@ -33,6 +36,7 @@ function AdminDashboard() {
         loadEvents();
         loadNotices();
         loadGallery();
+        loadContacts(); 
     }, []);
 
     // ==========================
@@ -114,6 +118,25 @@ function AdminDashboard() {
             console.log(error);
         }
     };
+    // ==========================
+// Contact Messages
+// ==========================
+
+const loadContacts = async () => {
+    try {
+
+        const res = await axios.get(
+            "http://localhost:5000/api/contact"
+        );
+
+        setContacts(res.data);
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+};
 
     // ==========================
     // Approve Student
@@ -230,6 +253,11 @@ function AdminDashboard() {
                         />
                     </>
                 )}
+                {activeMenu === "Contact Messages" && (
+    <ContactMessages
+        contacts={contacts}
+    />
+)}
 
             </div>
         </>

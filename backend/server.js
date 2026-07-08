@@ -11,6 +11,7 @@ const eventRoutes = require("./routes/eventRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const noticeRoutes = require("./routes/noticeRoutes");
 const galleryRoutes = require("./routes/galleryRoutes");
+const contactRoutes = require("./routes/contactRoutes");
 
 
 const app = express();
@@ -39,6 +40,7 @@ app.use("/api/admin", adminRoutes);
 
 app.use("/api/notices", noticeRoutes);
 app.use("/api/gallery", galleryRoutes);
+app.use("/api/contact", contactRoutes);
 
 
 // Test Route

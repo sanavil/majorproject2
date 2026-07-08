@@ -1,4 +1,5 @@
 import "./UserDashboard.css";
+import UserSidebar from "../Components/user/UserSidebar";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -7,13 +8,17 @@ function UserDashboard() {
 
     const navigate = useNavigate();
 
+    const [activeMenu, setActiveMenu] = useState("Dashboard");
+
     const [events, setEvents] = useState([]);
     const [notices, setNotices] = useState([]);
+    const [gallery, setGallery] = useState([]);
 
     useEffect(() => {
 
         loadEvents();
         loadNotices();
+        loadGallery();
 
     }, []);
 
@@ -31,9 +36,7 @@ function UserDashboard() {
 
             setEvents(res.data);
 
-        }
-
-        catch (error) {
+        } catch (error) {
 
             console.log(error);
 
@@ -55,9 +58,7 @@ function UserDashboard() {
 
             setNotices(res.data);
 
-        }
-
-        catch (error) {
+        } catch (error) {
 
             console.log(error);
 
@@ -65,6 +66,23 @@ function UserDashboard() {
 
     };
 
+    const loadGallery = async () => {
+
+    try {
+
+        const res = await axios.get(
+            "http://localhost:5000/api/gallery"
+        );
+
+        setGallery(res.data);
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+
+};
     // ===========================
     // Logout
     // ===========================
@@ -72,7 +90,6 @@ function UserDashboard() {
     const handleLogout = () => {
 
         localStorage.removeItem("token");
-
         localStorage.removeItem("role");
 
         navigate("/login");
@@ -83,202 +100,237 @@ function UserDashboard() {
 
         <div className="dashboard">
 
-            {/* Sidebar */}
-
-            <div className="sidebar">
-
-                <h2 className="logo">
-
-                    MSITM
-
-                </h2>
-
-                <ul>
-
-                    <li>🏠 Dashboard</li>
-
-                    <li>📢 Notices</li>
-
-                    <li>🎉 Events</li>
-
-                    <li>🖼 Gallery</li>
-
-                    <li>⚙ Settings</li>
-
-                </ul>
-
-            </div>
-
-            {/* Main */}
+            <UserSidebar
+                activeMenu={activeMenu}
+                setActiveMenu={setActiveMenu}
+            />
 
             <div className="main-content">
 
-                <div className="topbar">
+                {activeMenu === "Dashboard" && (
 
-                    <h1>
+                    <>
 
-                        Student Dashboard
+                        <div className="topbar">
 
-                    </h1>
+                            <h1>
+                                Student Dashboard
+                            </h1>
 
-                    <button
-
-                        className="logout-btn"
-
-                        onClick={handleLogout}
-
-                    >
-
-                        Logout
-
-                    </button>
-
-                </div>
-
-                {/* Cards */}
-
-                <div className="cards">
-
-                    <div className="card">
-
-                        <h2>Total Events</h2>
-
-                        <p>{events.length}</p>
-
-                    </div>
-
-                    <div className="card">
-
-                        <h2>Total Notices</h2>
-
-                        <p>{notices.length}</p>
-
-                    </div>
-
-                    <div className="card">
-
-                        <h2>Status</h2>
-
-                        <p>Approved</p>
-
-                    </div>
-
-                    <div className="card">
-
-                        <h2>Welcome</h2>
-
-                        <p>Student</p>
-
-                    </div>
-
-                </div>
-                                {/* Latest Notices */}
-
-                <div className="dashboard-section">
-
-                    <h2>Latest Notices</h2>
-
-                    {
-
-                        notices.length === 0 ?
-
-                        (
-
-                            <p>No Notices Available</p>
-
-                        )
-
-                        :
-
-                        notices.slice(0, 5).map((notice) => (
-
-                            <div
-
-                                className="notice-box"
-
-                                key={notice._id}
-
+                            <button
+                                className="logout-btn"
+                                onClick={handleLogout}
                             >
+                                Logout
+                            </button>
 
-                                <p>
+                        </div>
 
-                                    📢 {notice.title}
+                        <div className="cards">
 
-                                </p>
+                            <div className="card">
 
-                                <p>
+                                <h2>Total Events</h2>
 
-                                    {notice.description}
-
-                                </p>
-
-                                <span>
-
-                                    {notice.date}
-
-                                </span>
+                                <p>{events.length}</p>
 
                             </div>
 
-                        ))
+                            <div className="card">
 
-                    }
+                                <h2>Total Notices</h2>
 
-                </div>
-
-                {/* Latest Events */}
-
-                <div className="dashboard-section">
-
-                    <h2>Latest Events</h2>
-
-                    {
-
-                        events.length === 0 ?
-
-                        (
-
-                            <p>No Events Available</p>
-
-                        )
-
-                        :
-
-                        events.slice(0, 5).map((event) => (
-
-                            <div
-
-                                className="event-box"
-
-                                key={event._id}
-
-                            >
-
-                                <p>
-
-                                    🎉 {event.title}
-
-                                </p>
-
-                                <p>
-
-                                    📍 {event.location}
-
-                                </p>
-
-                                <span>
-
-                                    {event.date}
-
-                                </span>
+                                <p>{notices.length}</p>
 
                             </div>
 
-                        ))
+                            <div className="card">
 
-                    }
+                                <h2>Status</h2>
+
+                                <p>Approved</p>
+
+                            </div>
+
+                            <div className="card">
+
+                                <h2>Welcome</h2>
+
+                                <p>Student</p>
+
+                            </div>
+
+                        </div>
+
+                    </>
+
+                )}
+
+                {activeMenu === "Notices" && (
+
+                    <div className="dashboard-section">
+
+                        <h2>Latest Notices</h2>
+
+                        {
+
+                            notices.length === 0 ?
+
+                            (
+
+                                <p>No Notices Available</p>
+
+                            )
+
+                            :
+
+                            notices.map((notice) => (
+
+                                <div
+                                    className="notice-box"
+                                    key={notice._id}
+                                >
+
+                                    <p>
+                                        📢 {notice.title}
+                                    </p>
+
+                                    <p>
+                                        {notice.description}
+                                    </p>
+
+                                    <span>
+                                        {notice.date}
+                                    </span>
+
+                                </div>
+
+                            ))
+
+                        }
+
+                    </div>
+
+                )}
+                                {activeMenu === "Events" && (
+
+                    <div className="dashboard-section">
+
+                        <h2>Latest Events</h2>
+
+                        {
+
+                            events.length === 0 ?
+
+                            (
+
+                                <p>No Events Available</p>
+
+                            )
+
+                            :
+
+                            events.map((event) => (
+
+                                <div
+                                    className="event-box"
+                                    key={event._id}
+                                >
+
+                                    <p>
+                                        🎉 {event.title}
+                                    </p>
+
+                                    <p>
+                                        📍 {event.location}
+                                    </p>
+
+                                    <span>
+                                        {event.date}
+                                    </span>
+
+                                </div>
+
+                            ))
+
+                        }
+
+                    </div>
+
+                )}
+
+                {activeMenu === "Gallery" && (
+
+    <div className="dashboard-section">
+
+        <h2>College Gallery</h2>
+
+        {
+            gallery.length === 0 ? (
+
+                <p>No Images Available</p>
+
+            ) : (
+
+                <div className="gallery-grid">
+
+                    {gallery.map((item) => (
+
+                        <div
+                            className="gallery-card"
+                            key={item._id}
+                        >
+
+                           <img
+    src={`http://localhost:5000/uploads/${item.image}`}
+    alt={item.title}
+    className="gallery-image"
+/>
+
+                        </div>
+
+                    ))}
 
                 </div>
+
+            )
+        }
+
+    </div>
+
+)}
+
+                {activeMenu === "Profile" && (
+
+                    <div className="dashboard-section">
+
+                        <h2>Student Profile</h2>
+
+                        <div
+                            style={{
+                                marginTop: "20px",
+                                lineHeight: "2",
+                                fontSize: "18px"
+                            }}
+                        >
+
+                            <p>
+                                <strong>Status :</strong> Approved
+                            </p>
+
+                            <p>
+                                <strong>Role :</strong> Student
+                            </p>
+
+                            <p>
+                                <strong>Welcome to MSITM Degree College</strong>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                )}
 
             </div>
 
