@@ -1,0 +1,77 @@
+.dashboard-card{
+
+    margin-left:270px;
+
+    margin-top:25px;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+
+}
+
+.dashboard-card table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.dashboard-card th{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:12px;
+
+}
+
+.dashboard-card td{
+
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    text-align:center;
+
+}
+
+.approve-btn{
+
+    background:#16a34a;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 15px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+    margin-right:5px;
+
+}
+
+.reject-btn{
+
+    background:#dc2626;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 15px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+}

@@ -1,0 +1,113 @@
+.dashboard-card{
+
+    margin-left:270px;
+
+    margin-top:25px;
+
+    background:#ffffff;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+
+}
+
+.dashboard-card h2{
+
+    margin-bottom:20px;
+
+    color:#1e293b;
+
+}
+
+.dashboard-card table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.dashboard-card thead{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.dashboard-card th{
+
+    padding:14px;
+
+    text-align:center;
+
+}
+
+.dashboard-card td{
+
+    padding:12px;
+
+    text-align:center;
+
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+.dashboard-card tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+.edit-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 16px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    margin-right:8px;
+
+    transition:.3s;
+
+}
+
+.edit-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.delete-btn{
+
+    background:#dc2626;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 16px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.delete-btn:hover{
+
+    background:#b91c1c;
+
+}

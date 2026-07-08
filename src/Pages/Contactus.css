@@ -1,0 +1,342 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#000;
+  overflow-x:hidden;
+}
+
+/* MAIN SECTION */
+.contact-section{
+  min-height:100vh;
+  width:100%;
+  padding:120px 7% 80px;
+
+  background:
+  linear-gradient(
+    rgba(0,0,0,0.72),
+    rgba(0,0,0,0.85)
+  ),
+  url("../Assets/college.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+/* HEADER */
+.contact-header{
+  text-align:center;
+  margin-bottom:70px;
+
+  animation:fadeDown 1s ease;
+}
+
+.contact-header h1{
+  color:#fff;
+  font-size:65px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.contact-header p{
+  color:#ddd;
+  font-size:18px;
+  max-width:850px;
+  margin:25px auto 0;
+  line-height:1.8;
+}
+
+/* LINE */
+.contact-line{
+  width:140px;
+  height:5px;
+  margin:18px auto;
+
+  border-radius:20px;
+
+  background:linear-gradient(
+    90deg,
+    #00e5ff,
+    #00bfff,
+    #00e5ff
+  );
+
+  background-size:200% 100%;
+
+  animation:lineMove 3s linear infinite;
+}
+
+@keyframes lineMove{
+  0%{
+    background-position:0% 50%;
+  }
+
+  100%{
+    background-position:200% 50%;
+  }
+}
+
+/* CONTAINER */
+.contact-container{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:40px;
+}
+
+/* LEFT SIDE */
+.contact-info{
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+}
+
+/* INFO CARD */
+.info-box{
+  padding:28px;
+
+  border-radius:25px;
+
+  background:rgba(255,255,255,0.08);
+
+  border:1px solid rgba(255,255,255,0.12);
+
+  backdrop-filter:blur(12px);
+
+  transition:0.5s ease;
+
+  animation:fadeUp 1s ease;
+}
+
+.info-box:hover{
+  transform:translateY(-10px);
+
+  box-shadow:
+  0 15px 35px rgba(0,255,255,0.15);
+}
+
+.info-box h2{
+  color:#fff;
+  margin-bottom:12px;
+  font-size:28px;
+}
+
+.info-box p{
+  color:#ddd;
+  line-height:1.8;
+  font-size:15px;
+}
+
+/* RIGHT FORM */
+.contact-form{
+  padding:35px;
+
+  border-radius:28px;
+
+  background:rgba(255,255,255,0.08);
+
+  border:1px solid rgba(255,255,255,0.12);
+
+  backdrop-filter:blur(14px);
+
+  animation:fadeUp 1s ease;
+}
+
+/* INPUT */
+.inputbox,
+.textarea-box{
+  position:relative;
+  margin-bottom:30px;
+}
+
+.inputbox input,
+.textarea-box textarea{
+  width:100%;
+
+  padding:16px 15px;
+
+  background:transparent;
+
+  border:none;
+  outline:none;
+
+  border-radius:15px;
+
+  color:#fff;
+
+  font-size:15px;
+
+  border:1px solid rgba(255,255,255,0.2);
+
+  transition:0.4s ease;
+}
+
+.textarea-box textarea{
+  resize:none;
+}
+
+/* LABEL */
+.inputbox label,
+.textarea-box label{
+  position:absolute;
+
+  top:50%;
+  left:15px;
+
+  transform:translateY(-50%);
+
+  color:#bbb;
+
+  font-size:14px;
+
+  pointer-events:none;
+
+  transition:0.4s ease;
+}
+
+.textarea-box label{
+  top:22px;
+}
+
+/* FLOAT EFFECT */
+.inputbox input:focus ~ label,
+.inputbox input:valid ~ label,
+.textarea-box textarea:focus ~ label,
+.textarea-box textarea:valid ~ label{
+  top:-10px;
+
+  left:12px;
+
+  background:#111;
+
+  padding:0 8px;
+
+  color:#00e5ff;
+
+  font-size:12px;
+
+  border-radius:10px;
+}
+
+/* INPUT FOCUS */
+.inputbox input:focus,
+.textarea-box textarea:focus{
+  border:1px solid #00e5ff;
+
+  box-shadow:
+  0 0 18px rgba(0,255,255,0.18);
+}
+
+/* BUTTON */
+.contact-form button{
+  width:100%;
+
+  padding:16px;
+
+  border:none;
+
+  border-radius:35px;
+
+  background:linear-gradient(
+    90deg,
+    #00e5ff,
+    #00bfff
+  );
+
+  color:#000;
+
+  font-size:16px;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:0.4s ease;
+}
+
+/* BUTTON HOVER */
+.contact-form button:hover{
+  transform:translateY(-4px);
+
+  box-shadow:
+  0 0 20px rgba(0,255,255,0.35);
+}
+
+/* ANIMATION */
+@keyframes fadeDown{
+  from{
+    opacity:0;
+    transform:translateY(-50px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* TABLET */
+@media(max-width:992px){
+
+  .contact-header h1{
+    font-size:50px;
+  }
+
+  .contact-container{
+    grid-template-columns:1fr;
+  }
+
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .contact-section{
+    padding:110px 6% 60px;
+  }
+
+  .contact-header h1{
+    font-size:38px;
+  }
+
+  .contact-header p{
+    font-size:15px;
+  }
+
+  .contact-form{
+    padding:25px;
+  }
+
+  .info-box h2{
+    font-size:24px;
+  }
+
+}
+
+/* SMALL MOBILE */
+@media(max-width:480px){
+
+  .contact-header h1{
+    font-size:30px;
+  }
+
+  .contact-header p{
+    font-size:14px;
+  }
+
+}

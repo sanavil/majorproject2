@@ -1,0 +1,54 @@
+/* Navbar main */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  color: white;
+  padding: 12px 30px;
+}
+
+/* Logo */
+.logo {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Menu */
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  list-style: none;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.menu a:hover {
+  color: cyan;
+}
+
+/* Login button */
+.login a {
+  color: white;
+  border: 1px solid white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.login a:hover {
+  background: cyan;
+  color: black;
+}

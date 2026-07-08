@@ -1,0 +1,320 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#000;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.event-section{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:120px 20px 50px;
+  background:
+  linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+  url("../Assets/college.jpg") no-repeat center/cover;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ANIMATED GLOW CIRCLES */
+.event-section::before,
+.event-section::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  animation:float 8s infinite ease-in-out;
+}
+
+.event-section::before{
+  width:300px;
+  height:300px;
+  background:rgba(0,255,255,0.25);
+  top:5%;
+  left:-5%;
+}
+
+.event-section::after{
+  width:250px;
+  height:250px;
+  background:rgba(0,150,255,0.25);
+  bottom:10%;
+  right:-5%;
+}
+
+/* GLASS CARD */
+.event-box{
+  width:100%;
+  max-width:950px;
+  padding:40px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  box-shadow:
+  0 8px 32px rgba(0,0,0,0.35),
+  inset 0 0 15px rgba(255,255,255,0.05);
+
+  animation:cardPop 1s ease;
+  position:relative;
+  z-index:2;
+}
+
+/* TITLE */
+.event-box h2{
+  text-align:center;
+  color:#fff;
+  font-size:34px;
+  margin-bottom:35px;
+  font-weight:700;
+  letter-spacing:1px;
+  position:relative;
+  animation:fadeDown 1s ease;
+}
+
+/* UNDERLINE ANIMATION */
+.event-box h2::after{
+  content:"";
+  width:90px;
+  height:4px;
+  background:linear-gradient(to right,cyan,#00bfff);
+  border-radius:20px;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:-12px;
+
+  animation:lineGlow 2s infinite alternate;
+}
+
+/* GRID */
+.event-box form{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+/* INPUT CONTAINER */
+.inputbox,
+.textarea-box{
+  position:relative;
+  animation:fadeUp 0.8s ease;
+}
+
+/* INPUTS */
+.inputbox input,
+.inputbox select,
+.textarea-box textarea{
+  width:100%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.15);
+  outline:none;
+  border-radius:14px;
+  color:#fff;
+  font-size:14px;
+  padding:14px;
+  transition:0.35s;
+}
+
+/* TEXTAREA */
+.textarea-box textarea{
+  resize:none;
+  min-height:140px;
+}
+
+/* LABEL */
+.inputbox label,
+.textarea-box label{
+  position:absolute;
+  left:14px;
+  top:14px;
+  color:rgba(255,255,255,0.75);
+  font-size:13px;
+  pointer-events:none;
+  transition:0.3s;
+}
+
+/* FLOAT EFFECT */
+.inputbox input:focus ~ label,
+.inputbox input:valid ~ label,
+.inputbox select:focus ~ label,
+.inputbox select:valid ~ label,
+.textarea-box textarea:focus ~ label,
+.textarea-box textarea:valid ~ label{
+  top:-10px;
+  left:10px;
+  font-size:11px;
+  color:cyan;
+  background:#111;
+  padding:0 6px;
+  border-radius:6px;
+}
+
+/* INPUT HOVER */
+.inputbox input:hover,
+.inputbox select:hover,
+.textarea-box textarea:hover{
+  transform:translateY(-2px);
+}
+
+/* INPUT FOCUS */
+.inputbox input:focus,
+.inputbox select:focus,
+.textarea-box textarea:focus{
+  border:1px solid cyan;
+  box-shadow:
+  0 0 10px rgba(0,255,255,0.35),
+  0 0 20px rgba(0,255,255,0.15);
+  transform:scale(1.02);
+}
+
+/* FILE */
+input[type="file"]{
+  background:rgba(255,255,255,0.05);
+  border:1px dashed rgba(255,255,255,0.3);
+  border-radius:14px;
+  padding:12px;
+  color:#fff;
+}
+
+/* DATE/TIME ICON */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator{
+  filter:invert(1);
+  cursor:pointer;
+}
+
+/* SELECT */
+select option{
+  color:#000;
+}
+
+/* FULL WIDTH */
+.textarea-box{
+  grid-column:1/3;
+}
+
+/* BUTTON */
+button{
+  grid-column:1/3;
+  height:52px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg,cyan,#00bfff);
+  color:#000;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.35s;
+  letter-spacing:0.5px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* BUTTON SHINE */
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.3);
+  transform:skewX(-20deg);
+  transition:0.6s;
+}
+
+button:hover::before{
+  left:120%;
+}
+
+/* BUTTON HOVER */
+button:hover{
+  transform:translateY(-3px) scale(1.01);
+  box-shadow:0 10px 25px rgba(0,255,255,0.35);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeDown{
+  from{
+    opacity:0;
+    transform:translateY(-20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes cardPop{
+  from{
+    opacity:0;
+    transform:scale(0.95);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(20px);
+  }
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+@keyframes lineGlow{
+  from{
+    box-shadow:0 0 5px cyan;
+  }
+  to{
+    box-shadow:0 0 20px cyan;
+  }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .event-box{
+    padding:25px;
+  }
+
+  .event-box form{
+    grid-template-columns:1fr;
+  }
+
+  .textarea-box,
+  button{
+    grid-column:1;
+  }
+
+  .event-box h2{
+    font-size:26px;
+  }
+}

@@ -1,0 +1,88 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+
+body{
+  /* background:#f3f5f7; */
+}
+
+.about-section{
+  min-height:100vh;
+  width:100%;
+  background:url("../Assets/college.jpg") no-repeat center/cover;
+  padding:100px 20px 40px;
+  /* color:white; */
+  text-align:center;
+}
+
+.about-box{
+  width:90%;
+  max-width:900px;
+  margin:auto;
+}
+
+.about-box h1{
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+.about-box p{
+  font-size:18px;
+  line-height:1.8;
+}
+
+.content-box{
+  width:90%;
+  max-width:900px;
+  margin:40px auto;
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+  text-align:left;
+}
+
+.content-box h2{
+  color:#333;
+  margin-top:20px;
+  margin-bottom:10px;
+}
+
+.content-box p{
+  color:#555;
+  line-height:1.7;
+}
+
+.content-box ul{
+  margin-top:10px;
+  padding-left:20px;
+}
+
+.content-box ul li{
+  margin:8px 0;
+  color:#444;
+}
+
+@media(max-width:768px){
+
+  .about-section{
+    padding:80px 15px 30px;
+  }
+
+  .about-box h1{
+    font-size:32px;
+  }
+
+  .about-box p{
+    font-size:16px;
+  }
+
+  .content-box{
+    width:100%;
+    padding:25px;
+  }
+
+}

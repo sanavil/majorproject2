@@ -1,0 +1,55 @@
+.topbar{
+
+    margin-left:250px;
+
+    padding:20px 30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:white;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.topbar h2{
+
+    margin:0;
+
+}
+
+.topbar p{
+
+    margin-top:5px;
+
+    color:#666;
+
+}
+
+.topbar button{
+
+    background:#dc2626;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 20px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+.topbar button:hover{
+
+    background:#b91c1c;
+
+}

@@ -1,0 +1,151 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+/* PAGE */
+body{
+  background:#000;
+}
+
+/* SECTION */
+section{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:100vh;
+  width:100%;
+  background:url("../Assets/college.jpg") no-repeat center/cover;
+
+  padding-top:90px;     /* navbar space */
+  padding-bottom:40px;
+}
+
+/* BOX */
+.registerbox{
+  width:90%;
+  max-width:680px;
+  padding:28px 32px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.3);
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+h2{
+  text-align:center;
+  color:#fff;
+  margin-bottom:18px;
+  font-size:22px;
+  font-weight:600;
+}
+
+/* GRID */
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+/* INPUT BOX */
+.inputbox{
+  position:relative;
+  width:100%;
+  margin:10px 0;
+}
+
+/* INPUT */
+.inputbox input,
+.inputbox select{
+  width:100%;
+  height:36px;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:#fff;
+  font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,0.7);
+  padding:4px 2px;
+}
+
+/* LABEL */
+.inputbox label{
+  position:absolute;
+  left:0;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:12px;
+  color:rgba(255,255,255,0.7);
+  pointer-events:none;
+  transition:0.3s;
+}
+
+/* FLOAT */
+.inputbox input:focus ~ label,
+.inputbox input:valid ~ label,
+.inputbox select:focus ~ label{
+  top:-8px;
+  font-size:10px;
+  color:#fff;
+}
+
+/* DATE ICON */
+input[type="date"]::-webkit-calendar-picker-indicator{
+  filter:invert(1);
+}
+
+/* SELECT */
+select{
+  background:transparent;
+  color:#fff;
+}
+
+select option{
+  color:#000;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  height:38px;
+  margin-top:15px;
+  border:none;
+  border-radius:25px;
+  background:#fff;
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ddd;
+}
+
+/* LINK */
+.registerlink{
+  text-align:center;
+  margin-top:8px;
+  color:#fff;
+  font-size:12px;
+}
+
+.registerlink a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.registerlink a:hover{
+  text-decoration:underline;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .form-row{
+    grid-template-columns:1fr;
+  }
+}
